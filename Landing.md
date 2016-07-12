@@ -112,3 +112,23 @@ consistent with how most unix utilities work on system related errors.
 For example, if find can't read a directory it will output a wanrning,
 and continue on to the next directory.
 
+## Side Issue: Convert the Filestore to a Blockstore
+
+*Added July 11, 2016*
+
+After thinking about it, implementing the filestore as a datastore, as
+oppose to a blockstore, does not seam to serve much purpose other than
+and an extra layer of indirection.
+
+If this is even an idea worth considering it could change some of the
+above issues.  For example, instead of multiple datastores there will
+be multiple blockstores.
+
+In addition implementing multiple blockstores could help to resolve
+some of the caching issues introduced by the new bloom filter by
+providing an a completely separate blockstore for the filestore that
+does not use caching.  Since the filestore is implementing using
+leveldb, it may turn out that Has caching is not that important; or if
+it is, it may make sense to have seperate bloom filters for each
+blockstore.
+
